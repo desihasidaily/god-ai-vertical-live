@@ -36,6 +36,10 @@ const CFG = {
   ytChannelId: env.YT_CHANNEL_ID || '',
   musicFile: env.MUSIC_FILE || path.join(__dirname, 'music', 'ambient-loop.mp3'),
   voiceName: env.VOICE_NAME || 'hi-IN-SwaraNeural',
+  // GOD server donation shoutouts: paisa confirm = naam live par.
+  donationUrl: env.DONATION_SHOUTOUT_URL ||
+    'https://god-ai-server.onrender.com/api/donation-shoutouts',
+  donationPollSec: +(env.DONATION_POLL_SEC || 15),
 };
 const content = JSON.parse(fs.readFileSync(path.join(__dirname, 'content.json'), 'utf8'));
 const state = { phase: 'starting', startedAt: new Date().toISOString(), frames: 0,
@@ -98,7 +102,7 @@ function enqueueEvent(ev, source = 'api') {
   const name = sanitizeName(ev.name);
   if (!name) return { ok: false, error: 'bad_name' };
   const type = ['subscribe', 'gift', 'superchat', 'member', 'chat'].includes(ev.type) ? ev.type : 'chat';
-  const dedupeKey = type + ':' + name.toLowerCase();
+  const dedupeKey = ev.eventId ? type + ':ev:' + ev.eventId : type + ':' + name.toLowerCase();
   if (Date.now() - (recentEvents.get(dedupeKey) || 0) < 10 * 60 * 1000)
     return { ok: false, error: 'duplicate_recent' };
   recentEvents.set(dedupeKey, Date.now());
@@ -233,6 +237,55 @@ async function ytSubsPoller() {
       if (Number.isFinite(n) && n > 0) state.subsNow = n;
     } catch (e) { log('yt subs poller error:', e.message); }
     await sleep(5 * 60 * 1000);
+  }
+}
+
+
+/* ---------- GOD AI donation shoutout poller ----------
+   QR scan -> #donate page -> Razorpay -> server signature verify ->
+   shoutout event. Encoder har 15s poll karta hai (sirf live window
+   me); pehla poll purane events ko seen mark karta hai taaki purana
+   naam dobara announce na ho, uske baad har naya donation ek baar
+   banner + voice shoutout banta hai. */
+const donationSeen = new Set();
+let donationCursor = null; // ISO time; null = abhi baseline nahi liya
+async function donationPollOnce(fetchImpl = fetch) {
+  const u = CFG.donationUrl + (donationCursor
+    ? '?since=' + encodeURIComponent(donationCursor) : '');
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 10000);
+  let j;
+  try {
+    const r = await fetchImpl(u, { signal: ctl.signal, cache: 'no-store' });
+    j = await r.json();
+  } finally { clearTimeout(timer); }
+  const events = Array.isArray(j.shoutouts) ? j.shoutouts : [];
+  if (donationCursor === null) {
+    for (const e of events) donationSeen.add(e.id);
+    donationCursor = j.serverTime || new Date().toISOString();
+    log('donation shoutout baseline:', events.length, 'purane event seen');
+    return { baseline: true, announced: 0 };
+  }
+  let announced = 0;
+  for (const e of events) {
+    if (!e.id || donationSeen.has(e.id)) continue;
+    donationSeen.add(e.id);
+    const amt = Number(e.amountRupees);
+    const res = enqueueEvent({ type: 'gift', name: e.name,
+      amount: amt > 0 ? '₹' + amt.toLocaleString('en-IN') : '',
+      eventId: e.id }, 'donation');
+    if (res.ok) announced++;
+    if (e.at && e.at > donationCursor) donationCursor = e.at;
+  }
+  return { baseline: false, announced };
+}
+async function donationPoller() {
+  while (true) {
+    try {
+      if (CFG.dryRun || CFG.forceLive || inWindow()) await donationPollOnce();
+      else donationCursor = null; // agle live par fresh baseline
+    } catch (e) { log('donation poller error:', e.message); }
+    await sleep(Math.max(5, CFG.donationPollSec) * 1000);
   }
 }
 
@@ -392,6 +445,7 @@ async function main() {
   serve();
   if (CFG.ytKey && (CFG.ytChatId || CFG.ytChannelId)) ytChatPoller();
   if (CFG.ytKey && CFG.ytChannelId) ytSubsPoller();
+  donationPoller();
   if (CFG.dryRun) { await streamOnce(CFG.drySeconds + 4); state.phase = 'done';
     log('dry-run file:', CFG.outputFile); process.exit(0); }
   if (!CFG.key) { console.error('YOUTUBE_STREAM_KEY not set. Refusing. Use DRY_RUN=1 to test.');
@@ -416,4 +470,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error(redact(e.stack || e)); process.exit(1); });
-module.exports = { istMinutes, inWindow, minutesUntilStart, sanitizeName, shoutoutFor, enqueueEvent, state };
+module.exports = { istMinutes, inWindow, minutesUntilStart, sanitizeName, shoutoutFor, enqueueEvent, state, donationPollOnce };

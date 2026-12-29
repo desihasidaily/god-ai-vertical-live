@@ -52,14 +52,19 @@ gift shoutout (Priya Das ₹40) dono awaaz + banner ke saath test hue. Ye **test
 
 ## Support QR (29 Dec 2026)
 - Card rotation me SUPPORT card: QR (`local-page/support-qr.png`, locally generated, koi external QR service nahi)
-  → https://desihasidaily.github.io/god-ai/#pricing (Donate/Support, Razorpay secure page).
+  → https://desihasidaily.github.io/god-ai/#donate (small-amount Donate/Gift section, Razorpay secure page).
 - Personal UPI QR nahi hai, personal naam nahi dikhta.
-- Sach: Razorpay abhi Test Mode me hai (friend activation pending) — real payment abhi confirm nahi hota.
-  Payment se live overlay tak auto-verification wired nahi hai; naam payment confirm hone ke baad
-  manual/event route se bola jayega, instant automatic nahi. Card text yahi kehta hai.
+- Donation shoutout wiring (29 Dec 2026): QR -> #donate (₹10 se, god_donation) -> Razorpay ->
+  server signature verify -> shoutout event -> encoder har 15s
+  GET https://god-ai-server.onrender.com/api/donation-shoutouts poll karta hai (sirf live window me,
+  pehla poll baseline) -> naya donation ek baar bada banner + voice shoutout. Public endpoint me
+  sirf naam+amount+time, email/payment-id nahi.
+- Sach: friend ne bola Razorpay account active/live hai, server health keyMode live hai; par checkout
+  par Test Mode banner visually confirm nahi hua aur real payment abhi tak proven nahi hai.
+  Wiring live tabhi hogi jab server (Render) + GOD page + ye encoder teeno deploy ho jayein.
 
 ## Test
-- `node test.js` — schedule window, naam safety, shoutout priority: PASS (28 Dec 2026).
+- `node test.js` — schedule window, naam safety, shoutout priority, donation poller: PASS (29 Dec 2026).
 - Dry run: `DRY_RUN=1 node encoder.js` — 40s sample, dono shoutout awaaz+banner verify,
   banner time par aaya aur gaya, music awaaz ke neeche daba, koi silence gap nahi.
 - Asli YouTube live par abhi **nahi** chalaya gaya. Pehle user ko sample dikha kar
