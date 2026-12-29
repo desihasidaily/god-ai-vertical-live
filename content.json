@@ -1,0 +1,42 @@
+{
+  "channel": "GOD AI",
+  "tagline": "Roz shaam 6 se raat 12 • AI Agent • Free Video • Shoutout",
+  "hostLines": [
+    "Namaste doston! GOD AI live me aapka swagat hai. Subscribe karke chat me subscribed likho, aapka naam screen par aayega aur main awaaz me bolungi!",
+    "Doston, GOD AI aapke YouTube, Instagram aur Facebook ke liye roz video banane me madad karta hai. Shuru karna bilkul free hai!",
+    "Chat me likho, aap kis topic par video banana chahte ho? Comedy, bhakti, education ya business?",
+    "Gift ya Super Chat bhejne walo ko sabse pehle bada shoutout milta hai. Aapka support hi hamari taakat hai!"
+  ],
+  "segments": [
+    {
+      "kind": "GOD AI",
+      "title": "AI agent aapke liye",
+      "body": "GOD AI roz aapke channel ke liye video, title, thumbnail aur post taiyaar karne me madad karta hai. Shuru karna free hai!"
+    },
+    {
+      "kind": "QUIZ",
+      "title": "Chat quiz",
+      "body": "Sawaal: Video viral karne me sabse pehle kya important hai — hook, thumbnail ya title? Jawab chat me likho!"
+    },
+    {
+      "kind": "SHOUTOUT",
+      "title": "Naam screen par",
+      "body": "Subscribe karke chat me SUBSCRIBED likho — aapka naam screen par aayega aur awaaz me bola jayega."
+    },
+    {
+      "kind": "FREE",
+      "title": "Free shuru karo",
+      "body": "Apna channel badhana hai? GOD AI free plan se shuru karo. Website link description me hai."
+    },
+    {
+      "kind": "QUIZ",
+      "title": "AI quiz",
+      "body": "Sawaal: Short video ke pehle kitne second sabse important hote hain? Jawab chat me likho!"
+    },
+    {
+      "kind": "GIFT",
+      "title": "Gift shoutout",
+      "body": "Super Chat ya gift bhejne walo ko sabse pehle bada shoutout milega. Dhanyavaad aapke support ke liye!"
+    }
+  ]
+}
