@@ -23,10 +23,12 @@ h1{font-size:52px;line-height:1.12;margin-top:14px;text-shadow:0 4px 24px #0009}
 #segTitle{font-size:38px;margin:12px 0 8px}
 #segBody{font-size:29px;line-height:1.45;color:#f3ecff}
 /* permanent-qr-v2: always-visible corner QR (29 Dec 2026) */
-#permQr{position:absolute;right:4%;top:17.4%;z-index:4;width:168px;text-align:center;background:rgba(5,10,26,.94);border:2px solid #f5c542;border-radius:20px;padding:12px 10px 9px;box-shadow:0 10px 34px #000a}
-#permQr img{display:block;width:148px;height:148px;margin:0 auto;background:#fff;border-radius:12px;padding:6px;box-sizing:border-box}
-#permQr .t{font-weight:900;color:#ffd98a;font-size:21px;line-height:1.25;margin-bottom:8px}
-#permQr .s{font-weight:800;font-size:18px;line-height:1.3;margin-top:8px}
+#permQr{position:absolute;right:3%;top:18.4%;z-index:4;width:292px;text-align:center;background:rgba(5,10,26,.94);border:2px solid #f5c542;border-radius:20px;padding:12px 10px 9px;box-shadow:0 10px 34px #000a}
+#permQr .row{display:flex;gap:10px;justify-content:center}
+#permQr .col{flex:1}
+#permQr img{display:block;width:130px;height:130px;margin:0 auto;background:#fff;border-radius:12px;padding:6px;box-sizing:border-box}
+#permQr .t{font-weight:900;color:#ffd98a;font-size:22px;line-height:1.25;margin-bottom:8px}
+#permQr .s{font-weight:800;font-size:17px;line-height:1.3;margin-top:7px}
 #card.qrMode{display:flex;gap:20px;align-items:center;padding:20px 24px}
 #card.qrMode #segText{flex:1}
 #card.qrMode #segTitle{font-size:33px;margin:10px 0 6px}
@@ -57,7 +59,7 @@ h1{font-size:52px;line-height:1.12;margin-top:14px;text-shadow:0 4px 24px #0009}
 <div id="tag">Roz shaam 6 se raat 12 • AI Agent • Free Video • Shoutout</div><div id="clock"></div></header>
 <div id="host"><div id="face"></div><div id="hostName">GOD AI Assistant</div></div>
 <div id="shout"><div class="small" id="shSmall">NEW SUBSCRIBER</div><div class="name" id="shName"></div><div class="msg" id="shMsg"></div></div>
-<div id="permQr"><div class="t">🎁 Gift / Support</div><img src="/support-qr.png" alt="Scan to support GOD AI"><div class="s">📷 Scan QR<br>Razorpay · ₹10 se</div></div>
+<div id="permQr"><div class="t">🎁 Gift / Support</div><div class="row"><div class="col"><img src="/upi-qr.png" alt="UPI QR code"><div class="s">GPay / PhonePe<br>seedha gift</div></div><div class="col"><img src="/support-qr.png" alt="Scan to support GOD AI"><div class="s">Naam shoutout<br>ke liye · ₹10 se</div></div></div></div>
 <div id="card"><div id="segText"><span id="kind">GOD AI</span><div id="segTitle"></div><div id="segBody"></div></div><img id="qr" src="/support-qr.png" alt="Scan to support GOD AI"></div>
 <div id="goal"><div id="goalText"><span id="goalLabel">Subscriber goal</span><span id="goalNum"></span></div>
 <div id="bar"><div id="fill"></div></div></div>
