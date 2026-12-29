@@ -5,7 +5,8 @@
     "Namaste doston! GOD AI live me aapka swagat hai. Subscribe karke chat me subscribed likho, aapka naam screen par aayega aur main awaaz me bolungi!",
     "Doston, GOD AI aapke YouTube, Instagram aur Facebook ke liye roz video banane me madad karta hai. Shuru karna bilkul free hai!",
     "Chat me likho, aap kis topic par video banana chahte ho? Comedy, bhakti, education ya business?",
-    "Gift ya Super Chat bhejne walo ko sabse pehle bada shoutout milta hai. Aapka support hi hamari taakat hai!"
+    "Gift ya Super Chat bhejne walo ko sabse pehle bada shoutout milta hai. Aapka support hi hamari taakat hai!",
+    "Doston, screen par support QR aata hai. Scan karne se Razorpay ka secure page khulega. Payment confirm hone ke baad aapka naam bola jayega. Dhanyavaad!"
   ],
   "segments": [
     {
@@ -37,6 +38,12 @@
       "kind": "GIFT",
       "title": "Gift shoutout",
       "body": "Super Chat ya gift bhejne walo ko sabse pehle bada shoutout milega. Dhanyavaad aapke support ke liye!"
+    },
+    {
+      "kind": "SUPPORT",
+      "title": "Support GOD AI ❤️",
+      "body": "Scan QR — gift bhejo, payment confirm hone ke baad naam bola jayega. Razorpay secure page khulega.",
+      "qr": true
     }
   ]
 }

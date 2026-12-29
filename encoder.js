@@ -245,6 +245,9 @@ function serve() {
       res.end(JSON.stringify(obj)); };
     if (url === '/' || url === '/index.html') {
       res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(fs.readFileSync(pageFile));
+    } else if (url === '/support-qr.png') {
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
+      res.end(fs.readFileSync(path.join(__dirname, 'local-page', 'support-qr.png')));
     } else if (url === '/content.json') {
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(content));
     } else if (url === '/state') json(200, { channel: state.channel, subsNow: state.subsNow,
