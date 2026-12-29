@@ -22,6 +22,12 @@ h1{font-size:52px;line-height:1.12;margin-top:14px;text-shadow:0 4px 24px #0009}
 #kind{display:inline-block;background:#f5c542;color:#3a2200;font-weight:800;padding:4px 16px;border-radius:999px;font-size:22px;letter-spacing:1px}
 #segTitle{font-size:38px;margin:12px 0 8px}
 #segBody{font-size:29px;line-height:1.45;color:#f3ecff}
+#card.qrMode{display:flex;gap:20px;align-items:center;padding:20px 24px}
+#card.qrMode #segText{flex:1}
+#card.qrMode #segTitle{font-size:33px;margin:10px 0 6px}
+#card.qrMode #segBody{font-size:24px;line-height:1.4}
+#qr{display:none;width:204px;height:204px;flex:0 0 204px;background:#fff;border-radius:18px;padding:8px}
+#card.qrMode #qr{display:block}
 #goal{position:absolute;left:5%;right:5%;top:71.5%}
 #goalText{display:flex;justify-content:space-between;font-size:24px;color:#ffd98a;font-weight:700}
 #bar{height:22px;background:#ffffff26;border-radius:999px;margin-top:8px;overflow:hidden}
@@ -46,12 +52,12 @@ h1{font-size:52px;line-height:1.12;margin-top:14px;text-shadow:0 4px 24px #0009}
 <div id="tag">Roz shaam 6 se raat 12 • AI Agent • Free Video • Shoutout</div><div id="clock"></div></header>
 <div id="host"><div id="face"></div><div id="hostName">GOD AI Assistant</div></div>
 <div id="shout"><div class="small" id="shSmall">NEW SUBSCRIBER</div><div class="name" id="shName"></div><div class="msg" id="shMsg"></div></div>
-<div id="card"><span id="kind">GOD AI</span><div id="segTitle"></div><div id="segBody"></div></div>
+<div id="card"><div id="segText"><span id="kind">GOD AI</span><div id="segTitle"></div><div id="segBody"></div></div><img id="qr" src="/support-qr.png" alt="Scan to support GOD AI"></div>
 <div id="goal"><div id="goalText"><span id="goalLabel">Subscriber goal</span><span id="goalNum"></span></div>
 <div id="bar"><div id="fill"></div></div></div>
 <div id="panels"><div class="panel"><h3>⭐ LATEST SUBSCRIBER</h3><div id="latest">Aapka naam yahan aa sakta hai!</div></div>
 <div class="panel"><h3>🎁 TOP SUPPORTERS</h3><div id="gifters">Gift bhejo, naam yahan chamkega!</div></div></div>
-<div id="ticker"><span>Subscribe karo — naam screen par aayega aur awaaz me bola jayega &nbsp;•&nbsp; Chat me SUBSCRIBED likho &nbsp;•&nbsp; Gift / Super Chat par sabse bada shoutout &nbsp;•&nbsp; Roz shaam 6 se raat 12 baje LIVE &nbsp;•&nbsp;</span></div>
+<div id="ticker"><span>Subscribe karo — naam screen par aayega aur awaaz me bola jayega &nbsp;•&nbsp; Chat me SUBSCRIBED likho &nbsp;•&nbsp; Gift / Super Chat par sabse bada shoutout &nbsp;•&nbsp; Support QR scan karo — Razorpay secure page khulega &nbsp;•&nbsp; Roz shaam 6 se raat 12 baje LIVE &nbsp;•&nbsp;</span></div>
 </div>
 <script>
 const stage=document.getElementById('stage');
@@ -63,7 +69,8 @@ fetch('/content.json').then(r=>r.json()).then(c=>{content=c;
 document.getElementById('channel').textContent=c.channel;
 document.getElementById('tag').textContent=c.tagline;showSeg();setInterval(showSeg,45000)});
 function showSeg(){if(!content)return;const s=content.segments[segIdx++%content.segments.length];
-kind.textContent=s.kind;segTitle.textContent=s.title;segBody.textContent=s.body}
+kind.textContent=s.kind;segTitle.textContent=s.title;segBody.textContent=s.body;
+document.getElementById('card').classList.toggle('qrMode',!!s.qr)}
 const $=id=>document.getElementById(id);
 function confetti(){const cols=['#f5c542','#ff7a59','#7ee0a3','#6ec6ff','#ff8ad8'];
 for(let i=0;i<24;i++){const c=document.createElement('div');c.className='confetti';
